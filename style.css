@@ -1,0 +1,133 @@
+@keyframes shake {
+    0% { transform: translate(5px, 5px) rotate(0deg); }
+    10% { transform: translate(-5px, -10px) rotate(-5deg); }
+    20% { transform: translate(-15px, 0px) rotate(5deg); }
+    30% { transform: translate(15px, 10px) rotate(0deg); }
+    40% { transform: translate(5px, -5px) rotate(5deg); }
+    50% { transform: translate(-5px, 10px) rotate(-5deg); }
+    60% { transform: translate(-15px, 5px) rotate(0deg); }
+    70% { transform: translate(15px, 5px) rotate(-5deg); }
+    80% { transform: translate(-5px, -5px) rotate(5deg); }
+    90% { transform: translate(5px, 10px) rotate(0deg); }
+    100% { transform: translate(5px, -10px) rotate(-5deg); }
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* その他のスタイルは既存のものを維持 */
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.omikuji-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#omikuji-box {
+    margin-bottom: 20px;
+}
+
+#omikuji-tsutsu {
+    width: 150px;
+    height: auto;
+}
+
+#draw-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    position: relative;
+    z-index: 10;
+}
+
+#draw-button:hover {
+    background-color: #45a049;
+}
+
+#result {
+    margin-top: 20px;
+    color: #FF0000;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+#result.fortune-daikichi { font-size: 4.5em; }
+#result.fortune-chukichi { font-size: 3.8em; }
+#result.fortune-shokichi { font-size: 3.2em; }
+#result.fortune-kichi { font-size: 2.6em; }
+#result.fortune-suekichi { font-size: 2.0em; }
+
+.cracker-particle {
+    position: absolute;
+    border-radius: 50%;
+    transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+.kyo-drop-particle {
+    position: absolute;
+    border-radius: 50%;
+    transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+.rain-particle {
+    position: absolute;
+    background-color: rgba(100, 100, 255, 0.5);
+    width: 2px;
+    height: 10px;
+    transition: transform 1s linear, opacity 1s linear;
+}
+
+.lightning-particle {
+    position: absolute;
+    background-color: #FFFF00; /* 稲妻の色 */
+    opacity: 0;
+    transition: opacity 0.1s ease-in-out; /* 点滅用 */
+}
+
+.sparkle-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    /* transitionはJavaScriptで個別に設定されるため、ここでは基本的なスタイルのみ */
+}
+
+.flower-petal-particle {
+    position: absolute;
+    background-color: #FFC0CB; /* ピンク系の花びらの色 */
+    width: 15px;
+    height: 15px;
+    border-radius: 70% 30% 70% 30% / 60% 60% 40% 40%; /* 花びらの形 */
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rain-cloud {
+    position: absolute;
+    background-color: rgba(150, 150, 150, 0.9); /* 少し透明感のある柔らかい灰色 */
+}
